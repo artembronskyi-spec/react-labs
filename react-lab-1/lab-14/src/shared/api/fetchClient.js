@@ -18,11 +18,53 @@
 //   Запит гостя такого заголовка не має;
 // - post надсилає body як JSON із заголовком
 //   Content-Type: application/json.
+import { getToken } from '../auth/session.js'
+import { HttpError } from './HttpError.js'
+
+// Тіло відповіді з помилкою: JSON, якщо сервер прислав JSON, інакше null.
+function errorBody(response) {
+  const type = response.headers.get('Content-Type')
+  return type?.includes('application/json') ? response.json() : null
+}
+
+async function request(path, { method = 'GET', body, signal } = {}) {
+  const token = getToken()
+  const headers = { Accept: 'application/json' }
+  if (token) headers.Authorization = `Bearer ${token}`
+  if (body !== undefined) headers['Content-Type'] = 'application/json'
+
+  let response
+  try {
+    response = await fetch(`/api${path}`, {
+      method,
+      headers,
+      body: body === undefined ? undefined : JSON.stringify(body),
+      signal,
+    })
+  } catch (error) {
+    // Скасування — не помилка запиту: його кидає сам застосунок, і сайт
+    // його не показує.
+    if (signal?.aborted) throw error
+    throw new HttpError(0, 'Сервер недоступний')
+  }
+
+  if (!response.ok) {
+    const data = await errorBody(response)
+    throw new HttpError(
+      response.status,
+      data?.message ?? `Помилка ${response.status}`,
+      data,
+    )
+  }
+
+  return response.json()
+}
+
 export const fetchClient = {
-  async get() {
-    throw new Error('Not implemented: fetchClient.get')
+  get(path, { signal } = {}) {
+    return request(path, { method: 'GET', signal })
   },
-  async post() {
-    throw new Error('Not implemented: fetchClient.post')
+  post(path, body, { signal } = {}) {
+    return request(path, { method: 'POST', body, signal })
   },
 }
