@@ -1,12 +1,12 @@
-import BrewGuide from '../components/BrewGuide.jsx'
-import NotFound from '../components/NotFound.jsx'
-import ProductCard from '../components/ProductCard.jsx'
-import RelatedProducts from '../components/RelatedProducts.jsx'
-import ReviewList from '../components/ReviewList.jsx'
-import Tabs from '../components/Tabs.jsx'
-import { beans } from '../data/beans.js'
-import { brewMethods } from '../data/brewMethods.js'
-import { reviews } from '../data/reviews.js'
+import BrewGuide from './BrewGuide.jsx'
+import NotFound from '../../shared/ui/NotFound.jsx'
+import ProductCard from './ProductCard.jsx'
+import RelatedProducts from './RelatedProducts.jsx'
+import ReviewList from './ReviewList.jsx'
+import Tabs from '../../shared/ui/Tabs.jsx'
+import { beans } from '../../shared/data/beans.js'
+import { brewMethods } from '../../shared/data/brewMethods.js'
+import { reviews } from '../../shared/data/reviews.js'
 
 export default function BeanPage({ beanId }) {
   const bean = beans.find((item) => item.id === beanId)

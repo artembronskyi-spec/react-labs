@@ -1,5 +1,5 @@
-import { useCountdown } from '../hooks/useCountdown.js'
-import TimerView from './TimerView.jsx'
+import { useCountdown } from '../../shared/hooks/useCountdown.js'
+import TimerView from '../../shared/ui/TimerView.jsx'
 
 function getStatus(secondsLeft, isRunning, totalSeconds) {
   if (secondsLeft === 0) return 'done'

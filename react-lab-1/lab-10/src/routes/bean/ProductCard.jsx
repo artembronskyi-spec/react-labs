@@ -1,5 +1,5 @@
-import AddToCartButton from './AddToCartButton.jsx'
-import FavoriteButton from './FavoriteButton.jsx'
+import AddToCartButton from '../../shared/features/cart/AddToCartButton.jsx'
+import FavoriteButton from '../../shared/features/favorites/FavoriteButton.jsx'
 import GrindPicker from './GrindPicker.jsx'
 
 export default function ProductCard({ product }) {

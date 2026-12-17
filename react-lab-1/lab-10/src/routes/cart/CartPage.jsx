@@ -1,7 +1,7 @@
-import CartLine from '../components/CartLine.jsx'
-import Link from '../components/Link.jsx'
-import { useCart } from '../hooks/useCart.js'
-import { paths } from '../utils/paths.js'
+import CartLine from '../../shared/features/cart/CartLine.jsx'
+import Link from '../../shared/ui/Link.jsx'
+import { useCart } from '../../shared/features/cart/useCart.js'
+import { paths } from '../../shared/utils/paths.js'
 
 export default function CartPage() {
   const { lines, total } = useCart()

@@ -1,10 +1,8 @@
 import { useId } from 'react'
 import { paths } from '../utils/paths.js'
-import AddToCartButton from './AddToCartButton.jsx'
-import FavoriteButton from './FavoriteButton.jsx'
 import Link from './Link.jsx'
 
-export default function BeanCard({ bean, compact = false }) {
+export default function BeanCard({ bean, actions }) {
   const titleId = useId()
 
   return (
@@ -14,8 +12,7 @@ export default function BeanCard({ bean, compact = false }) {
       </h3>
       <p>{bean.notes.join(', ')}</p>
       <p className="price">{bean.price} грн</p>
-      <FavoriteButton productId={bean.id} name={bean.name} />
-      {!compact && <AddToCartButton bean={bean} />}
+      {actions}
     </article>
   )
 }

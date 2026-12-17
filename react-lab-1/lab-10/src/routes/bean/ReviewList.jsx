@@ -1,4 +1,4 @@
-import ShowMore from './ShowMore.jsx'
+import ShowMore from '../../shared/ui/ShowMore.jsx'
 
 export default function ReviewList({ reviews }) {
   return (
