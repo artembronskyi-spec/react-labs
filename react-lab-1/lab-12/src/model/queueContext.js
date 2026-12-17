@@ -1,25 +1,40 @@
 import { createContext, use } from 'react'
+import { createStore, useStore } from 'zustand'
+import { useShallow } from 'zustand/react/shallow'
 
 /**
  * Контексти черги замовлень і хуки, які їх читають.
  *
- * §4.4. Два контексти, кожен через createContext(null):
- *   QueueContext          значення — { queue, canUndo, canRedo }: стан
- *                         черги (present з історії) і чи є що скасувати
- *                         й повторити;
- *   QueueDispatchContext  значення — dispatch ред'юсера черги.
+ * Контексти передають сховище Zustand, а не сам стан: компонент читає зі
+ * сховища потрібну йому частину через селектор і рендериться знову, лише
+ * коли ця частина змінилася.
  *
- * §4.5. Хуки для компонентів. Кожен читає свій контекст, а якщо компонент
- * рендериться не всередині <QueueProvider>, кидає помилку, у тексті якої
- * названо QueueProvider.
+ *   QueueContext          сховище черги;
+ *   QueueDispatchContext  те саме сховище для хука useQueueDispatch.
  */
 export const QueueContext = createContext(null)
 export const QueueDispatchContext = createContext(null)
 
+// Селектори не залежать від рендера, тому живуть поза хуками.
+const selectQueue = (state) => ({
+  queue: state.history.present,
+  canUndo: state.history.past.length > 0,
+  canRedo: state.history.future.length > 0,
+})
+const selectDispatch = (state) => state.dispatch
+
+// Сховище-заглушка, щоб useStore викликався завжди, навіть коли провайдера
+// немає: тоді хук одразу після цього кидає зрозумілу помилку.
+const missingStore = createStore(() => ({
+  history: { past: [], present: null, future: [] },
+  dispatch: () => {},
+}))
+
 /** { queue, canUndo, canRedo } з найближчого QueueProvider. */
 export function useQueue() {
-  const value = use(QueueContext)
-  if (value === null) {
+  const store = use(QueueContext)
+  const value = useStore(store ?? missingStore, useShallow(selectQueue))
+  if (store === null) {
     throw new Error('useQueue must be used within a QueueProvider')
   }
   return value
@@ -27,8 +42,9 @@ export function useQueue() {
 
 /** dispatch ред'юсера черги з найближчого QueueProvider. */
 export function useQueueDispatch() {
-  const dispatch = use(QueueDispatchContext)
-  if (dispatch === null) {
+  const store = use(QueueDispatchContext)
+  const dispatch = useStore(store ?? missingStore, selectDispatch)
+  if (store === null) {
     throw new Error('useQueueDispatch must be used within a QueueProvider')
   }
   return dispatch
