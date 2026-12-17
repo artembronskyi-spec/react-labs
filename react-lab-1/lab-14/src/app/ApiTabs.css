@@ -1,0 +1,47 @@
+/* Панель вкладок над сторінкою: у кінотеатрі й у блозі. Пунктирна рамка,
+   як у панелі «Навчальний сервер»: обидві панелі — частина навчального
+   стенда, а не сайту. */
+
+.api-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.api-tabs-label {
+  font-weight: 600;
+  color: #5f5866;
+}
+
+.api-tabs [role='tablist'] {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border: 2px dashed #b9b1a8;
+  border-radius: 12px;
+}
+
+.api-tabs [role='tab'] {
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.api-tabs [role='tab']:hover {
+  background: #ece5dc;
+}
+
+.api-tabs [role='tab'][aria-selected='true'] {
+  background: #1f1a24;
+  color: #fff;
+  font-weight: 600;
+}

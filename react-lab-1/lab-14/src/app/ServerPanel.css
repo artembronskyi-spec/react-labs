@@ -1,0 +1,47 @@
+/* Панель «Навчальний сервер» під сторінкою: у кінотеатрі й у блозі. */
+
+.server-panel {
+  margin-top: 40px;
+  padding: 10px 16px;
+  border: 2px dashed #b9b1a8;
+  border-radius: 12px;
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.server-panel.changed {
+  border-style: solid;
+  border-color: #a1141f;
+}
+
+.server-panel summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.server-panel p {
+  margin: 8px 0;
+  color: #5f5866;
+}
+
+.server-panel fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin: 0 0 8px;
+  padding: 6px 12px 8px;
+  border: 1px solid #d8d2cb;
+  border-radius: 8px;
+}
+
+.server-panel legend {
+  padding: 0 4px;
+  font-weight: 600;
+}
+
+.server-panel label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
