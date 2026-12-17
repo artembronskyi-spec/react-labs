@@ -1,11 +1,28 @@
-import { useId, useState } from 'react'
+import { useId, useState, type FormEvent } from 'react'
+import type { Suggestion } from '../types'
 
-const EMPTY = { title: '', author: '', email: '' }
+const EMPTY: Suggestion = { title: '', author: '', email: '' }
+
+type FieldName = keyof Suggestion
+type Errors = Partial<Record<FieldName, string>>
+type Status = 'idle' | 'sending' | 'sent' | 'failed'
+
+type FieldProps = {
+  label: string
+  type?: string
+  value: string
+  error: string | undefined
+  onChange: (value: string) => void
+}
+
+type SuggestionFormProps = {
+  onSubmit: (suggestion: Suggestion) => Promise<void>
+}
 
 // Помилки заповнення: { назва поля: текст помилки }. Порожній об'єкт —
 // помилок немає.
-function validate(values) {
-  const errors = {}
+function validate(values: Suggestion): Errors {
+  const errors: Errors = {}
   if (values.title.trim() === '') {
     errors.title = 'Вкажіть назву книжки'
   }
@@ -22,7 +39,7 @@ function validate(values) {
 
 // Поле форми з підписом. Текст помилки пов'язаний з полем через
 // aria-describedby, а саме поле позначене aria-invalid.
-function Field({ label, type = 'text', value, error, onChange }) {
+function Field({ label, type = 'text', value, error, onChange }: FieldProps) {
   const id = useId()
   const errorId = `${id}-error`
   return (
@@ -47,17 +64,16 @@ function Field({ label, type = 'text', value, error, onChange }) {
 
 // Форма «Запропонувати книжку». onSubmit отримує { title, author, email } і
 // повертає проміс: поки він не виконався, кнопка недоступна.
-export function SuggestionForm({ onSubmit }) {
-  const [values, setValues] = useState(EMPTY)
-  const [errors, setErrors] = useState({})
-  // 'idle' | 'sending' | 'sent' | 'failed'
-  const [status, setStatus] = useState('idle')
+export function SuggestionForm({ onSubmit }: SuggestionFormProps) {
+  const [values, setValues] = useState<Suggestion>(EMPTY)
+  const [errors, setErrors] = useState<Errors>({})
+  const [status, setStatus] = useState<Status>('idle')
 
-  function update(name, value) {
+  function update(name: FieldName, value: string) {
     setValues((current) => ({ ...current, [name]: value }))
   }
 
-  async function handleSubmit(event) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const found = validate(values)
     setErrors(found)

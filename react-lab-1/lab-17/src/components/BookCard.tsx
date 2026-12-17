@@ -1,9 +1,20 @@
 import { useId } from 'react'
+import type { Book } from '../types'
 import { GENRE_LABELS } from '../genres'
+
+type BookCardProps = {
+  book: Book
+  isFavorite: boolean
+  onToggleFavorite: (id: string) => void
+}
 
 // Картка книжки. Кнопка «В обране» натиснута (aria-pressed), коли книжка
 // в обраному; натискання викликає onToggleFavorite(id книжки).
-export function BookCard({ book, isFavorite, onToggleFavorite }) {
+export function BookCard({
+  book,
+  isFavorite,
+  onToggleFavorite,
+}: BookCardProps) {
   const titleId = useId()
   return (
     <article className="book-card" aria-labelledby={titleId}>

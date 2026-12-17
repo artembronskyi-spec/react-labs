@@ -5,15 +5,16 @@ import { BookList } from './components/BookList'
 import { SuggestionForm } from './components/SuggestionForm'
 import { filterBooks } from './filterBooks'
 import { useBooks } from './hooks/useBooks'
+import type { GenreFilter } from './types'
 
 export function App() {
   const catalog = useBooks()
   const [query, setQuery] = useState('')
-  const [genre, setGenre] = useState('all')
+  const [genre, setGenre] = useState<GenreFilter>('all')
   // id книжок в обраному.
-  const [favorites, setFavorites] = useState(() => new Set())
+  const [favorites, setFavorites] = useState<Set<string>>(() => new Set())
 
-  function toggleFavorite(id) {
+  function toggleFavorite(id: string) {
     setFavorites((current) => {
       const next = new Set(current)
       if (next.has(id)) {
