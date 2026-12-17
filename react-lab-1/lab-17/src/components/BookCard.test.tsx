@@ -1,9 +1,10 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
+import type { Book } from '../types'
 import { BookCard } from './BookCard'
 
-const BOOK = {
+const BOOK: Book = {
   id: 'cosmos',
   title: 'Космос',
   author: 'Карл Саган',

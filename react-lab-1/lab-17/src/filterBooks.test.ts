@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
+import type { Book } from './types'
 import { filterBooks } from './filterBooks'
 
-const BOOKS = [
+const BOOKS: Book[] = [
   {
     id: 'dune',
     title: 'Дюна',
@@ -32,7 +33,7 @@ const BOOKS = [
   },
 ]
 
-function titles(books) {
+function titles(books: Book[]) {
   return books.map((book) => book.title)
 }
 
