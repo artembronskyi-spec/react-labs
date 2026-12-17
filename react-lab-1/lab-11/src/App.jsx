@@ -22,9 +22,7 @@ export default function App() {
   const queue = history.present
   // id замовлення, відкритого в «Деталях», або null.
   const [openedOrderId, setOpenedOrderId] = useState(null)
-  const openedOrder = openedOrderId
-    ? selectOrder(queue, openedOrderId)
-    : null
+  const openedOrder = openedOrderId ? selectOrder(queue, openedOrderId) : null
 
   function handlePlace({ customerName, items }) {
     dispatch({
