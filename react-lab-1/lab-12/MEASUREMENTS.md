@@ -14,14 +14,14 @@
 
 | Компонент        | Після §4.4 | Після §4.5 |
 | ---------------- | ---------- | ---------- |
-| `App`            | так        |            |
-| `QueueProvider`  | —          |            |
-| `OrderComposer`  | так        |            |
-| `HistoryButtons` | так        |            |
-| `OrderDetails`   | так        |            |
-| `OrderBoard`     | так        |            |
-| `OrderColumn`    | так        |            |
-| `OrderCard`      | так        |            |
+| `App`            | так        | ні         |
+| `QueueProvider`  | —          | так        |
+| `OrderComposer`  | так        | ні         |
+| `HistoryButtons` | так        | так        |
+| `OrderDetails`   | так        | так        |
+| `OrderBoard`     | так        | так        |
+| `OrderColumn`    | так        | так        |
+| `OrderCard`      | так        | так        |
 
 ## Які компоненти рендеряться, коли бариста відкриває «Деталі»
 
@@ -31,12 +31,12 @@
 
 | Компонент        | Після §4.5 | Після §4.6 |
 | ---------------- | ---------- | ---------- |
-| `App`            |            |            |
-| `QueueProvider`  |            |            |
-| `QueuePanel`     |            |            |
-| `OrderComposer`  |            |            |
-| `HistoryButtons` |            |            |
-| `OrderDetails`   |            |            |
-| `OrderBoard`     |            |            |
-| `OrderColumn`    |            |            |
-| `OrderCard`      |            |            |
+| `App`            | так        |            |
+| `QueueProvider`  | так        |            |
+| `QueuePanel`     | —          |            |
+| `OrderComposer`  | так        |            |
+| `HistoryButtons` | так        |            |
+| `OrderDetails`   | так        |            |
+| `OrderBoard`     | так        |            |
+| `OrderColumn`    | так        |            |
+| `OrderCard`      | так        |            |
