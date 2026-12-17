@@ -1,4 +1,5 @@
 import RootLayout from './RootLayout.jsx'
+import { guestOnly, requireUser } from './authMiddleware.js'
 import AccountLayout from '../routes/account/AccountLayout.jsx'
 import ProfilePage from '../routes/account/ProfilePage.jsx'
 import TicketsPage from '../routes/account/TicketsPage.jsx'
@@ -7,6 +8,7 @@ import LoginPage from '../routes/login/LoginPage.jsx'
 import MoviePage from '../routes/movie/MoviePage.jsx'
 import MoviesPage from '../routes/movies/MoviesPage.jsx'
 import SchedulePage from '../routes/schedule/SchedulePage.jsx'
+import HydrateFallback from '../shared/components/HydrateFallback.jsx'
 import NotFoundPage from '../shared/components/NotFoundPage.jsx'
 
 // Маршрути сайту: масив об'єктів маршрутів React Router, з якого
@@ -16,22 +18,30 @@ import NotFoundPage from '../shared/components/NotFoundPage.jsx'
 // Маршрут / — батьківський: його Component (RootLayout) показує шапку й
 // <Outlet />, а сторінки в `children` — під шапкою. Кабінет — макет
 // усередині макета: AccountLayout показує меню кабінету над своїми дітьми.
+// Маршрут без path із middleware requireUser закриває і бронювання, і
+// весь кабінет: його middleware працює перед кожним дочірнім маршрутом.
 export const routes = [
   {
     path: '/',
     Component: RootLayout,
+    HydrateFallback,
     children: [
       { index: true, Component: MoviesPage },
       { path: 'movies/:movieId', Component: MoviePage },
       { path: 'schedule', Component: SchedulePage },
-      { path: 'login', Component: LoginPage },
-      { path: 'booking/:sessionId', Component: BookingPage },
+      { path: 'login', Component: LoginPage, middleware: [guestOnly] },
       {
-        path: 'account',
-        Component: AccountLayout,
+        middleware: [requireUser],
         children: [
-          { index: true, Component: ProfilePage },
-          { path: 'tickets', Component: TicketsPage },
+          { path: 'booking/:sessionId', Component: BookingPage },
+          {
+            path: 'account',
+            Component: AccountLayout,
+            children: [
+              { index: true, Component: ProfilePage },
+              { path: 'tickets', Component: TicketsPage },
+            ],
+          },
         ],
       },
       { path: '*', Component: NotFoundPage },
