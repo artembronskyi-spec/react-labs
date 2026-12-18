@@ -1,0 +1,57 @@
+name: lab-17
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'react-lab-1/lab-17/**'
+      - 'react-lab-1/package-lock.json'
+      - '.github/workflows/lab-17.yml'
+  pull_request:
+    paths:
+      - 'react-lab-1/lab-17/**'
+      - 'react-lab-1/package-lock.json'
+      - '.github/workflows/lab-17.yml'
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: react-lab-1
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+          cache-dependency-path: react-lab-1/package-lock.json
+      - run: npm ci
+      - run: npm run lint -w lab-17
+      - run: npm run format:check -w lab-17
+      - run: npm run typecheck -w lab-17
+      - run: npm run test -w lab-17 -- --run
+      - run: npm run test:given -w lab-17 -- --run
+      - run: npm run test:types -w lab-17
+      - run: npm run check:tests -w lab-17
+      - run: npm run build -w lab-17
+
+  deploy:
+    needs: check
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    env:
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID_LAB_17 }}
+    defaults:
+      run:
+        working-directory: react-lab-1
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+      - run: npm install --global vercel@latest
+      - run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
+      - run: vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
+      - run: vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}
