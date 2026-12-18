@@ -1,3 +1,5 @@
+![lab-17](https://github.com/artembronskyi-spec/react-labs/actions/workflows/lab-17.yml/badge.svg)
+
 # ЛР-17. Тестування React-компонентів і TypeScript
 
 Стартовий проєкт лабораторної роботи № 17 курсу «Розробка вебзастосунків на
