@@ -8,7 +8,7 @@ export function filterBooks(
   query: string,
   genre: GenreFilter,
 ): Book[] {
-  const text = query.trim()
+  const text = query.trim().toLowerCase()
   return books.filter(
     (book) =>
       (genre === 'all' || book.genre === genre) &&
